@@ -23,8 +23,8 @@ use Illuminate\Support\Carbon;
  * @property int $followings
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read string $avatar
  */
-
 #[Fillable(['name', 'email', 'password', 'post', 'followers', 'followings'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -48,13 +48,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function getAvatarAttribute()
+    public function getAvatarAttribute(): string
     {
-        $path = 'assets/images/users/user-' . $this->id . '.jpg';
+        $path = 'assets/images/users/user-'.$this->id.'.jpg';
 
         // 如果資料庫有 avatar 欄位，可以優先讀取資料庫
         if ($this->attributes['avatar'] ?? false) {
-            return asset('storage/' . $this->attributes['avatar']);
+            return asset('storage/'.$this->attributes['avatar']);
         }
 
         // 否則檢查靜態檔案是否存在

@@ -1,14 +1,15 @@
-export type User = {
+export type AuthUser = {
     id: number;
     name: string;
     email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
+    avatar: string;
 };
 
 export type Auth = {
-    user: User;
+    user: AuthUser | null;
+};
+
+export type Flash = {
+    success: string | null;
+    error: string | null;
 };

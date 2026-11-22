@@ -1,9 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\User\UserController;
-
+use Illuminate\Support\Facades\Route;
 
 // 顯示登入頁面
 Route::get('/', [LoginController::class, 'showLoginForm']);

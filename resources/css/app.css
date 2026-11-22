@@ -1,11 +1,15 @@
-@import 'tailwindcss';
+/*
+ * 版面樣式來自 public/assets 的 UBold 主題（Bootstrap 4）。
+ * 這裡只放 Vue 元件需要的少量補充樣式。
+ */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Vue 控制的 Modal：不依賴 Bootstrap JS，直接以 v-if 顯示 */
+.modal.vue-modal {
+    display: block;
+    overflow-y: auto;
+}
 
-@theme inline {
-    --font-sans:
-        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+/* 可點擊的 dropdown 觸發元素 */
+.cursor-pointer {
+    cursor: pointer;
 }
